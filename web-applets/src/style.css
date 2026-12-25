@@ -427,3 +427,191 @@ input[type='range'] {
   border: 1px solid var(--border);
   color: var(--accent);
 }
+
+.source-path[hidden] {
+  display: none;
+}
+
+/* Astro Lanes */
+.lanes-screen {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+}
+
+.lanes-screen canvas {
+  display: block;
+  width: 100%;
+  image-rendering: auto;
+}
+
+.lanes-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 8px;
+  background: rgba(3, 6, 16, 0.72);
+  text-align: center;
+  overflow: auto;
+}
+
+.lanes-overlay[hidden] {
+  display: none;
+}
+
+.lanes-overlay h3 {
+  margin: 0;
+  font-size: 1.7rem;
+  letter-spacing: 0.01em;
+}
+
+.lanes-overlay p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.92rem;
+  max-width: 56ch;
+}
+
+.lanes-routes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.lanes-route {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  text-align: left;
+  color: var(--text);
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--route);
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.lanes-route:hover,
+.lanes-route:focus-visible {
+  background: #1e293b;
+  outline: 2px solid var(--route);
+}
+
+.lanes-route strong {
+  font-size: 0.92rem;
+}
+
+.lanes-route span {
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: #cbd5e1;
+}
+
+.lanes-route .lanes-best {
+  margin-top: auto;
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.lanes-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  font-size: 0.8rem;
+  color: #e2e8f0;
+}
+
+.lanes-legend i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  border-radius: 3px;
+  vertical-align: -2px;
+}
+
+.lanes-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lanes-touch {
+  display: none;
+  width: 100%;
+  margin-top: 12px;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lanes-touch div {
+  display: flex;
+  gap: 8px;
+}
+
+.lanes-touch .dpad-btn {
+  width: 56px;
+  height: 56px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lanes-touch .lanes-jump {
+  width: 72px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .lanes-touch {
+    display: flex;
+  }
+}
+
+@media (max-width: 760px) {
+  .lanes-screen.menu canvas {
+    display: none;
+  }
+
+  .lanes-screen.menu .lanes-overlay {
+    position: static;
+  }
+
+  .lanes-routes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lanes-overlay {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .lanes-overlay h3 {
+    font-size: 1.2rem;
+  }
+}
+
+/* Two thumbs need more room than a 360px phone leaves beside the padding. */
+@media (max-width: 420px) {
+  .lanes-touch .dpad-btn {
+    width: 48px;
+  }
+
+  .lanes-touch .lanes-jump {
+    width: 58px;
+  }
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

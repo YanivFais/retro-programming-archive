@@ -20,6 +20,10 @@ All classic Java Applets have been recreated as standalone, zero-plugin browser 
 | **Tic-Tac-Toe (TTT)** | 3×3 Tic-Tac-Toe with minimax lookahead AI, configurable starter, and 2P local mode | [`java/applets/tic-tac-toe/TTT/TTT.java`](java/applets/tic-tac-toe/TTT/TTT.java) |
 | **Interactive Lab (Ex4)** | University Java applet lab with live `<PARAM>` customization, 3-state click progression, and hover audio zone | [`java/applets/ex4-interactive/ex4.java`](java/applets/ex4-interactive/ex4.java) |
 
+### New for the Web
+
+**[Astro Lanes](https://yanivfais.github.io/retro-programming-archive/#astro-lanes)** is not a recreation but a new game in the spirit of *SkyRoads* (Bluemoon, 1993), with original code, graphics, sounds and ten original routes. Fly a small ship along roads in space: change speed, steer, jump gaps, and watch for boost, tar, ice, burning and refill tiles. Routes are plain text maps in [`routes.ts`](web-applets/src/lanes/routes.ts); after editing one, `npm run check:routes -- --write` proves it can still be finished and records its demo flight.
+
 ### Running the Web Showcase
 
 ```bash

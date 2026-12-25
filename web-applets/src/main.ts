@@ -1,4 +1,5 @@
 import './style.css';
+import { astroLanesApplet } from './applets/astrolanes';
 import { checkersApplet } from './applets/checkers';
 import { ex4Applet } from './applets/ex4';
 import { maze3dApplet } from './applets/maze3d';
@@ -17,6 +18,7 @@ const APPLETS: AppletDefinition[] = [
   tanksApplet,
   tttApplet,
   ex4Applet,
+  astroLanesApplet,
 ];
 
 const audio = new RetroSoundBank();
@@ -41,7 +43,7 @@ root.innerHTML = `
 
     <div class="workspace-grid">
       <aside class="sidebar">
-        <div class="sidebar-title">Recreated Applets (${APPLETS.length})</div>
+        <div class="sidebar-title">Games &amp; Applets (${APPLETS.length})</div>
         <div data-el="navList" style="display:flex;flex-direction:column;gap:6px;"></div>
       </aside>
 
@@ -62,7 +64,7 @@ root.innerHTML = `
             <ul data-el="controls"></ul>
           </div>
           <div class="info-box">
-            <h3>Original Java Applet Source</h3>
+            <h3 data-el="sourceTitle"></h3>
             <code class="source-path" data-el="javaPath"></code>
             <p style="margin:8px 0 0;font-size:0.82rem;color:var(--muted);" data-el="yearNote"></p>
           </div>
@@ -80,6 +82,7 @@ const tagsEl = root.querySelector<HTMLElement>('[data-el="tags"]')!;
 const mountEl = root.querySelector<HTMLElement>('[data-el="mount"]')!;
 const controlsEl = root.querySelector<HTMLElement>('[data-el="controls"]')!;
 const javaPathEl = root.querySelector<HTMLElement>('[data-el="javaPath"]')!;
+const sourceTitleEl = root.querySelector<HTMLElement>('[data-el="sourceTitle"]')!;
 const yearNoteEl = root.querySelector<HTMLElement>('[data-el="yearNote"]')!;
 
 let activeInstance: AppletInstance | null = null;
@@ -98,8 +101,11 @@ function selectApplet(id: string): void {
 
   titleEl.textContent = `${def.meta.title} — ${def.meta.subtitle}`;
   descEl.textContent = def.meta.description;
-  javaPathEl.textContent = def.meta.javaSourcePath;
-  yearNoteEl.textContent = `Original Java Applet archive (${def.meta.year}).`;
+  const javaPath = def.meta.javaSourcePath;
+  sourceTitleEl.textContent = javaPath ? 'Original Java Applet Source' : 'About This Game';
+  javaPathEl.textContent = javaPath ?? '';
+  javaPathEl.hidden = !javaPath;
+  yearNoteEl.textContent = def.meta.originNote ?? `Original Java Applet archive (${def.meta.year}).`;
 
   tagsEl.innerHTML = def.meta.tags.map((t) => `<span class="tag">${t}</span>`).join('');
   controlsEl.innerHTML = def.meta.controls.map((c) => `<li>${c}</li>`).join('');

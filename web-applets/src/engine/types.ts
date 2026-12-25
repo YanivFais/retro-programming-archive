@@ -3,7 +3,10 @@ export interface AppletMeta {
   title: string;
   subtitle: string;
   year: string;
-  javaSourcePath: string;
+  /** Path of the original Java source; leave out for games that never had one. */
+  javaSourcePath?: string;
+  /** Shown in place of the Java source for games made for this site. */
+  originNote?: string;
   description: string;
   controls: string[];
   tags: string[];
