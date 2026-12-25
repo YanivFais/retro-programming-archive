@@ -1,0 +1,154 @@
+###############################################################################
+##                   Optimus Prime Robot Strategy File                       ##
+##                                                                           ##
+###############################################################################
+
+###################     alternative strategy     ##############################
+##################  - move around, avoid hits and don't attack !!!#############
+
+# TargetDetect null Event Handler #
+TargetDetectDoNothing
+{
+}
+
+# idle #
+RunForYaLifeIdle # go like crazy - avoid all hits !!!! #
+{
+  Forward(300)
+  block()
+  TurnRight(60)
+  block()
+}
+
+#############################   main strategy         #########################
+#########  - move around, seek robots and attack until kill complete !  #######
+
+# Collide Event Handler #
+Collide
+{
+  if %CollideRobot  
+    Scan()
+  else
+    TurnLeft(120)
+    Block()
+  endif
+}
+ 
+# Missile Hit Event Handler #
+MissileHit
+{
+   Forward(80)
+   block()
+   If %MyEnergy<=5
+      RegisterTargetDetect(TargetDetectDoNothing,1000)
+      RegisterIdle(RunForYaLifeIdle)
+   EndIf
+}
+
+
+# TergetDetect Event Handler #
+TargetDetected
+{
+  Scan() # still there ? #
+  $Fight = %IsTargetRobot
+  while $Fight
+    if %MyEnergy==6
+      RegisterTargetDetect(TargetDetectDoNothing,1000)
+      RegisterIdle(RunForYaLifeIdle)
+      $Fight = 0
+    else
+      Shoot()
+	  Forward(20) #decrease distance... #
+      Scan()
+      $Fight = %IsTargetRobot
+    endif
+  endwhile
+}
+
+# TergetDetect Event Handler 2 #
+TargetDetectedFast
+{
+  $Fight = 1
+  while $Fight
+    if %MyEnergy==6
+      RegisterTargetDetect(TargetDetectDoNothing,1000)
+      RegisterIdle(RunForYaLifeIdle)
+      $Fight = 0
+    else
+      Shoot()
+      Scan()
+      $Fight = %IsTargetRobot
+    endif
+  endwhile
+}
+
+Trace
+{
+  Scan()
+  If %IsTargetRobot
+    Return( % True)
+  EndIf
+  RadarLeft(10)
+  Scan()
+  If % IsTargetRobot
+    CannonTurnTo(%RadarHeading)
+    Return( % True)
+  Else
+    RadarRight(20)
+    Scan()
+    If % IsTargetRobot
+      CannonTurnTo(%RadarHeading)
+      Return( % True)
+    EndIf
+  EndIf
+  Return(% False)
+}
+
+# TergetDetect Event Handler 3 #
+TargetDetectedTrace
+{
+  Scan() # still there ? #
+  $Fight = %IsTargetRobot
+  while $Fight
+    if %MyEnergy==6
+      RegisterTargetDetect(TargetDetectDoNothing,1000)
+      RegisterIdle(RunForYaLifeIdle)
+      $Fight = 0
+    else
+      Shoot()
+	  Trace()
+      $Fight = $Result
+    endif
+  endwhile
+}
+
+# main idle #
+Idle
+{
+  TurnLeft(7) # prime number - no circles ... #
+  $advance = random(10, 80)
+  Forward($advance)                # move around #
+  RadarTurnTo(%RobotHeading)
+  CannonTurnTo(%RobotHeading)
+  Scan()                     # search for a target #
+}
+
+################################## main  ######################################
+PowerUp
+{
+  # init units locations #
+  RadarTurnTo(%RobotHeading)
+  CannonTurnTo(%RobotHeading)
+  # set event handlers #
+  $ Option = Random(1,4)
+  If $Option > 2
+    RegisterTargetDetect(TargetDetected, 5)
+  ElseIf $Option > 3
+    RegisterTargetDetect(TargetDetectedFast, 5)
+  Else
+    RegisterTargetDetect(TargetDetectedTrace, 5)
+  EndIf
+  RegisterIdle(Idle)
+  RegisterMissile(MissileHit,1)
+  RegisterCollision(Collide,3)
+}

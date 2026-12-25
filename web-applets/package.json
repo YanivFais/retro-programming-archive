@@ -1,0 +1,17 @@
+{
+  "name": "retro-java-applets-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modern HTML5 Canvas & TypeScript recreations of classic 1999-2003 Java Applets",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3"
+  }
+}

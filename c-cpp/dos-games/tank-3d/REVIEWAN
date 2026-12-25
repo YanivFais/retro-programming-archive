@@ -1,0 +1,67 @@
+>i'm sorry for all the trouble,this time i'll try to do it right:
+>i have a view point (Xoff,Yoff,Zoff) and the points in the object,now if i
+>only translate them by my equation
+>(
+>   // in is an array of the input x,y,z and  x,y is the output
+>   int temp = in.z + Zoff;
+>   if (temp==0) return;
+>   x   = ((256*in.x) / temp) + Xoff;
+>   y   = ((256*in.y) / temp) + Yoff;
+>)
+>than the only thing i can do is look only straight,suppose i want to move i
+>change the Xoff,Yoff or Zoff but if i have moved forward (increased Zoff)
+>and the object is now at my right how can i look on him without changing his
+>coordinates ? (in other words i think what i need is an equation that has a
+>view-angle in it),can u help me?
+>Yaniv Fais,Israel
+
+right. think i got what u mean. how about this:
+
+
+this routine rotates and translates the world around the observer. The
+observer's view is defined by gX,gY,gZ and the g[3,3] rotation matrix.
+
+void global(float *X,float *Y,float *Z)
+{
+        float tx,ty,tz;
+
+        tx = *X - gX;
+        ty = *Y - gY;
+        tz = *Z - gZ;
+
+        *X = g00*tx + g10*ty + g20*tz;
+        *Y = g01*tx + g11*ty + g21*tz;
+        *Z = g02*tx + g22*tz + g12*ty;
+}
+
+to get the point then, simply do an
+ Z *= 0.002;    // camera angle thingy.
+ x = X / Z;
+ y = Y / Z;
+
+
+
+to get the matrix g[3,3] use the following:
+void setGlobal(float ca,float cb,float cc, float sa,float sb,float sc)
+{
+        g00 = cc*ca + sc*sb*sa;
+        g10 = -sc*cb;
+        g20 = sc*sb*ca - cc*sa;
+        g01 = sc*ca - cc*sb*sa;
+        g11 = cc*cb;
+        g21 = -cc*sb*ca - sc*sa;
+        g02 = cb*sa;
+        g12 = sb;
+        g22 = cb*ca;
+}
+
+where ca is cos A, sa is sin A etc.
+and A is head turn sideways.
+    B is head turn up/down.
+and C is head tilt sideways.
+
+hope this helps..
+
+ChrisB.
+
+

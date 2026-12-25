@@ -1,0 +1,1 @@
+comp bc01.pcx test.pcx

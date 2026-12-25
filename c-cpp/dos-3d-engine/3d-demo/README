@@ -1,0 +1,5 @@
+DEMO.EXE
+this is a demo of my header files that shows 3d objects,
+the keys used are:
+to hide/show the objects use 1,2,3
+to "walk" forward use +/- or arrows forward(8)/backwards(2)

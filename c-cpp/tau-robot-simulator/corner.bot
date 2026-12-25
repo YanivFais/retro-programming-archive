@@ -1,0 +1,103 @@
+#
+# This robot sits on the lower-left corner and looks for targets
+#
+# Changes
+#
+# When      What
+# --------- ------------------------------------------------------
+# 28-04-02  Created
+#
+
+#
+# Move to the lower-left corner
+#
+GoToLowerLeft
+{
+  $notatcorner=1
+  while $notatcorner
+    TurnTo(270)         # turn left
+    Block()
+    Forward(400)        # move as far left as possible
+    Block()
+    TurnTo(180)         # turn down
+    Block()
+    Forward(400)
+    Block()
+
+    $notatcorner=0
+    if %RobotX > 50
+      $notatcorner=1
+    endif
+    if %RobotY > 50
+      $notatcorner=1
+    endif
+  endwhile
+
+  TurnTo(73.7)            # for quick running
+# No block
+}
+
+#
+# Run away when hit
+# When hit, try to run away, take a short walk and go
+# back to the corner
+#
+RunAway
+{
+  Forward(250)
+  Block()
+  TurnLeft(100)
+  Block()
+  Forward(100)
+  Block()
+  GoToLowerLeft()
+}
+
+SeekAndShoot
+{
+  if %RadarHeading > 90
+    %RadarDelta = 0 - %RadarDelta
+  elseif %RadarHeading < 0
+    %RadarDelta = 0 - %RadarDelta
+  endif
+
+  RadarRight(%RadarDelta)
+  Block()
+  Scan()        
+}
+
+Idle
+{
+        SeekAndShoot()
+}
+
+#
+# Shoot the target as long as we have a good aim
+#
+TargetDetected
+{
+  while %IsTargetRobot
+    CannonTurnTo(%TargetHeading)
+    Block()
+    Shoot()
+    Scan()
+  endwhile
+}
+
+MissileHit
+{
+  RunAway()
+}
+
+PowerUp
+{
+  RadarTurnTo(5)
+  GoToLowerLeft()
+
+  RegisterMissile(MissileHit, 1)
+  RegisterTargetDetect(TargetDetected, 5)
+  RegisterIdle(Idle)
+
+  CannonTurnTo(0)
+  %RadarDelta = 5
+}

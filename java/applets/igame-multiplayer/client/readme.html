@@ -1,0 +1,65 @@
+<!-- $Header: z:/admin/jb20_samples.English/borland/samples/apps/chess/client/rcs/readme.html 1.1 1998/02/18 20:22:54 ghamer Exp $ -->
+<HTML>
+<HEAD>
+   <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+   <META NAME="GENERATOR" CONTENT="Mozilla/4.04b9 [en] (Win95; I) [Netscape]">
+   <TITLE>ChessViewer Read Me</TITLE>
+</HEAD>
+<BODY>
+Works in conjuction with the <B>borland.samples.apps.chess.server.ChessServer</B>
+sample.
+
+<P>To invoke standalone try:
+<BR><B>java borland.samples.apps.chess.client.ChessViewer host=(server
+name) image=/images/owlpieces.gif;/images/cmpieces.gif;/images/ibmpieces.gif</B>
+<UL>or copy the parameters on the above line to the clipboard, then
+<LI>
+Run | Parameters...</LI>
+
+<LI>
+&lt;Run/Debug></LI>
+
+<LI>
+&lt;Command Line Parameters></LI>
+
+<LI>
+Context menu | Paste</LI>
+
+<LI>
+&lt;Ok></LI>
+
+<LI>
+Run | Run</LI>
+</UL>
+If you are running standalone and the ChessServer is running on a machine
+that is not configured as a web server, you may need to point the image
+parameter to local images as in
+<BR><B>image=file:///c:/jbuilder/samples/borland/samples/apps/chess/client/images/owlpieces.gif</B>
+
+<P>If you run the ChessServer on a machine that is a web server and you
+deploy the ChessViewer classes, images, and html file on the web server,
+you can debug the remote html page's applet:
+<UL>
+<LI>
+Run | Parameters...</LI>
+
+<LI>
+&lt;Run/Debug></LI>
+
+<LI>
+&lt;Command Line Parameters> enter the http address of the remote chessviewer.html
+file</LI>
+
+<LI>
+&lt;OK></LI>
+
+<LI>
+Select this file in the navigation pane (any html file will do - one without
+applet tags works best)</LI>
+
+<LI>
+Context menu | Debug</LI>
+</UL>
+
+</BODY>
+</HTML>

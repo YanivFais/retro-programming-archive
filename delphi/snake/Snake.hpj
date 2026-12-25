@@ -1,0 +1,22 @@
+[OPTIONS]
+COMPRESS=4 Hall
+LCID=0x409 0x0 0x0 ; אנגלית (ארצות הברית)‏
+REPORT=Yes
+TITLE=The Game Rules
+CNT=Snake.cnt
+HLP=Snake.hlp
+
+[FILES]
+Snake.rtf
+
+[MAP]
+IDH_FileOptions=300
+IDH_GameOptions=400
+IDH_TheKeys=200
+IDH_TheRules=100
+
+[WINDOWS]
+Main="",(653,102,360,600),27904,(r14876671),(r12632256),f3
+
+[CONFIG]
+BrowseButtons()

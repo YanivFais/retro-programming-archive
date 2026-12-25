@@ -1,0 +1,78 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Node / TypeScript / Vite
+web-applets/node_modules/
+web-applets/dist/
+*.tsbuildinfo
+
+# Compiled binaries & libraries
+*.exe
+*.EXE
+*.dll
+*.DLL
+*.so
+*.dylib
+*.lib
+*.LIB
+*.o
+*.obj
+*.OBJ
+*.class
+*.jar
+*.war
+*.ear
+
+# C/C++ / MSVC / Borland build artifacts
+*.aps
+*.APS
+*.clw
+*.ncb
+*.opt
+*.plg
+*.pdb
+*.idb
+*.ilk
+*.pch
+*.sbr
+*.bsc
+*.exp
+*.csm
+*.obr
+*.dsk
+*.DSK
+Debug/
+Release/
+
+# Delphi build artifacts
+*.dcu
+*.DCU
+*.ddp
+*.dof
+*.dsm
+*.cfg
+*.res
+*.RES
+*.~*
+
+# Visual Basic build artifacts
+*.vbw
+*.VBW
+*.oca
+*.scc
+*.SCC
+
+# Java IDE artifacts
+*.jpr
+*.jpr.local
+*.vjp
+*.sln
+*.suo
+codebase.dat
+dependency cache/
+bak/
